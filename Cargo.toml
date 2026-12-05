@@ -8,7 +8,7 @@ repository = "https://github.com/mrjackwills/havn"
 license = "MIT"
 readme = "README.md"
 keywords = ["docker", "havn", "port", "scan", "tokio"]
-rust-version = "1.94"
+rust-version = "1.96"
 categories = ["command-line-utilities"]
 
 [lints.rust]
