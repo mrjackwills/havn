@@ -5,11 +5,10 @@ edition = "2024"
 authors = ["Jack Wills <email@mrjackwills.com>"]
 description = "A fast configurable port scanner with reasonable defaults"
 repository = "https://github.com/mrjackwills/havn"
-homepage = "https://github.com/mrjackwills/havn"
 license = "MIT"
 readme = "README.md"
 keywords = ["docker", "havn", "port", "scan", "tokio"]
-rust-version = "1.92"
+rust-version = "1.94"
 categories = ["command-line-utilities"]
 
 [lints.rust]
