@@ -10,7 +10,7 @@
 		"--security-opt",
 		"seccomp=unconfined"
 	],
-	"postCreateCommand": "cargo install cross typos-cli",
+	"postCreateCommand": "cargo install typos-cli; cargo install cross --git https://github.com/cross-rs/cross",
 	"mounts": [
 		"source=/etc/timezone,target=/etc/timezone,type=bind,readonly"
 	],

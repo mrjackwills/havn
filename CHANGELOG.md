@@ -1,3 +1,11 @@
+# <a href='https://github.com/mrjackwills/havn/releases/tag/v0.3.11'>v0.3.11</a>
+### 2026-12-05
+
+### Chores
++ .devcontainer updated, [31727c9a](https://github.com/mrjackwills/havn/commit/31727c9ae1926a2e2c7b303cce234b659f1b4c21)
++ Rust version updated, [6a165be3](https://github.com/mrjackwills/havn/commit/6a165be33277c2faccabb43bcf8602293774ce89), [1bf6f4da](https://github.com/mrjackwills/havn/commit/1bf6f4da16ecaecfa159a9139e5919e0135f4f38)
++ dependencies updated, [8abfd05b](https://github.com/mrjackwills/havn/commit/8abfd05bbf418454d9030aa237772754a649f2a3)
+
 # <a href='https://github.com/mrjackwills/havn/releases/tag/v0.3.10'>v0.3.10</a>
 ### 2026-10-02
 
