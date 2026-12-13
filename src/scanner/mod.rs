@@ -4,7 +4,7 @@ use futures::StreamExt;
 use std::{collections::HashSet, future::Future, net::IpAddr, pin::Pin};
 use tokio::net::TcpStream;
 
-#[derive(Debug, Clone, Hash, Copy)]
+#[derive(Debug, Clone)]
 struct PortMessage {
     open: bool,
     port: u16,
@@ -85,6 +85,7 @@ impl AllPortStatus {
 
     /// Scan the given port, will be recursive if counter > 1
     /// Should this be changed to an async fn that just uses a while loop, instead of Box::pin recursion?
+	/// TODO for a for loop here instead of async recursion
     fn scan_port(
         counter: u8,
         ip: IpAddr,
@@ -108,6 +109,7 @@ impl AllPortStatus {
 
         Box::pin(async move {
             if let Ok(Ok(_)) = tokio::time::timeout(
+				// TODO string allocation here, use SocketAddr::new(ip, port)
                 std::time::Duration::from_millis(u64::from(timeout)),
                 TcpStream::connect(format!("{ip}:{port}")),
             )
