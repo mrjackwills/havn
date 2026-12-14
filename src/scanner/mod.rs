@@ -1,7 +1,7 @@
 pub mod host_info;
 use crate::{parse_arg::CliArgs, port_descriptions::PortDescriptions};
 use futures::StreamExt;
-use std::{collections::HashSet, future::Future, net::IpAddr, pin::Pin};
+use std::{collections::HashSet, net::IpAddr};
 use tokio::net::TcpStream;
 
 #[derive(Debug, Clone)]
@@ -67,6 +67,7 @@ impl AllPortStatus {
         self.open_len() + self.closed == self.number_ports
     }
 
+    // Todo impl IntoIterator<Item = PortMessage>
     /// When using iter streams, can get the data as a single vec, so insert all at once
     fn insert_bulk(&mut self, data: Vec<PortMessage>) {
         for i in data {
@@ -83,51 +84,44 @@ impl AllPortStatus {
         }
     }
 
-    /// Scan the given port, will be recursive if counter > 1
-    /// Should this be changed to an async fn that just uses a while loop, instead of Box::pin recursion?
-	/// TODO for a for loop here instead of async recursion
-    fn scan_port(
+    /// Scan the given port, retrying up to `counter` times before reporting it closed
+    async fn scan_port(
         counter: u8,
         ip: IpAddr,
         port: u16,
         timeout: u32,
         verbose: Option<u8>,
-    ) -> Pin<Box<dyn Future<Output = PortMessage> + Send>> {
+    ) -> PortMessage {
         let now = std::time::Instant::now();
 
         // Print some information when in verbose mode
-        let verbose_print_open = move |status: bool| {
-            if let Some(verbose) = verbose {
+        let verbose_print_open = |status: bool, attempt: u8| {
+            if verbose.is_some() {
                 println!(
                     "port: {port:>5}, attempt: #{attempt:>2}, status: {status:>6}, time: {ms:>4} ms",
-                    attempt = verbose.saturating_sub(counter).saturating_add(1),
                     ms = now.elapsed().as_millis(),
                     status = if status { "open" } else { "closed" }
                 );
             }
         };
 
-        Box::pin(async move {
+        for attempt in 0..=counter {
             if let Ok(Ok(_)) = tokio::time::timeout(
-				// TODO string allocation here, use SocketAddr::new(ip, port)
+                // TODO string allocation here, use SocketAddr::new(ip, port)
                 std::time::Duration::from_millis(u64::from(timeout)),
                 TcpStream::connect(format!("{ip}:{port}")),
             )
             .await
             {
-                verbose_print_open(true);
+                verbose_print_open(true, attempt.saturating_add(1));
                 // Should one try to actually write to the port?
                 // let open = stream.try_write(&[0]).is_ok();
-                PortMessage { port, open: true }
-            } else {
-                verbose_print_open(false);
-                if counter > 0 {
-                    Self::scan_port(counter - 1, ip, port, timeout, verbose).await
-                } else {
-                    PortMessage { port, open: false }
-                }
+                return PortMessage { port, open: true };
             }
-        })
+            verbose_print_open(false, attempt.saturating_add(1));
+        }
+
+        PortMessage { port, open: false }
     }
 
     /// Scan the entire range of selected ports by initiating multiple concurrent requests simultaneously
@@ -147,6 +141,7 @@ impl AllPortStatus {
             None
         };
 
+        // TODO can concurrent be 0?
         let port_responses = futures::stream::iter(
             ports
                 .into_iter()
