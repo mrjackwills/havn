@@ -1,9 +1,16 @@
-### 2026-12-05
+### 2026-12-14
 
 ### Chores
-+ .devcontainer updated, [31727c9ae1926a2e2c7b303cce234b659f1b4c21]
-+ Rust version updated, [6a165be33277c2faccabb43bcf8602293774ce89], [1bf6f4da16ecaecfa159a9139e5919e0135f4f38]
-+ dependencies updated, [8abfd05bbf418454d9030aa237772754a649f2a3]
++ .devcontainer updated, [b1211a56d08fa1a7db0562c6c67e71c645e2ade7]
++ dependencies updated, [044fa13688bb000d926145a24fabf661cca46901]
+
+### Fixes
++ port_description lifetime, [a317469953bc5bd77415e96925941c0c2e810fa2]
+
+### Refactors
++ use SocketAddr for TcpStream - rather than string, [2507c530c6a3b8f57e3ed99021100c406e5e6bbe]
++ remove unused derives, [f83e48cd100fc3be06846bfe73e92e0ffdf691e9]
++ scan_port loop, [9ad6addf5ceec92491e5db86d61ea606cf918a05]
 
 
 see <a href='https://github.com/mrjackwills/havn/blob/main/CHANGELOG.md'>CHANGELOG.md</a> for more details

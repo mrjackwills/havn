@@ -25,7 +25,7 @@ impl PortDescriptions {
 
     /// Get the description of a given port, with always return a &str, "unknown" for items with no descriptions
     /// At the moment it just gets TCP ports, need to implement UDP functionality later
-    pub fn get<'a>(&self, port: u16) -> &'a str {
+    pub fn get(&self, port: u16) -> &'static str {
         self.tcp.get(&port).unwrap_or(&"unknown")
     }
 }
