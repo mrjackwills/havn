@@ -1,7 +1,10 @@
 pub mod host_info;
 use crate::{parse_arg::CliArgs, port_descriptions::PortDescriptions};
 use futures::StreamExt;
-use std::{collections::HashSet, net::IpAddr};
+use std::{
+    collections::HashSet,
+    net::{IpAddr, SocketAddr},
+};
 use tokio::net::TcpStream;
 
 #[derive(Debug, Clone)]
@@ -105,11 +108,11 @@ impl AllPortStatus {
             }
         };
 
+        let addr = SocketAddr::new(ip, port);
         for attempt in 0..=counter {
             if let Ok(Ok(_)) = tokio::time::timeout(
-                // TODO string allocation here, use SocketAddr::new(ip, port)
                 std::time::Duration::from_millis(u64::from(timeout)),
-                TcpStream::connect(format!("{ip}:{port}")),
+                TcpStream::connect(addr),
             )
             .await
             {
